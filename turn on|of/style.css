@@ -1,0 +1,52 @@
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #1e1b4b, #312e81);
+}
+
+/* Tugma - o'chiq holati */
+#toggle {
+  position: relative;
+  width: 140px;
+  height: 70px;
+  border: none;
+  border-radius: 35px;
+  background: #4b5563;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+/* Tugma - yoqilgan holati */
+#toggle.on {
+  background: linear-gradient(90deg, #22d3ee, #a3e635);
+  box-shadow: 0 0 25px #22d3ee;
+}
+
+/* Doira */
+#knob {
+  position: absolute;
+  top: 7px;
+  left: 7px;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: white;
+  transition: left 0.3s;
+}
+
+/* Yoqilganda doira o'ngga suriladi */
+#toggle.on #knob {
+  left: 77px;
+}
+
+/* Yozuv */
+#holat {
+  margin-top: 24px;
+  font-size: 28px;
+  color: white;
+}
