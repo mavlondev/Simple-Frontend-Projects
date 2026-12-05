@@ -1,0 +1,17 @@
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #111;
+  overflow: hidden;
+}
+
+#arrow {
+  width: 160px;
+  height: 80px;
+  background: #00d4ff;
+  /* O'q shakli (o'ngga qarab turadi) */
+  clip-path: polygon(0 35%, 60% 35%, 60% 5%, 100% 50%, 60% 95%, 60% 65%, 0 65%);
+}
