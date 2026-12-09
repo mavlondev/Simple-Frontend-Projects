@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ilon o'yini</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="game">
+    <header class="bar">
+      <div>Ball: <strong id="score">0</strong></div>
+      <div>Rekord: <strong id="best">0</strong></div>
+    </header>
+
+    <div class="board-wrap">
+      <canvas id="board" width="500" height="500"></canvas>
+      <div id="overlay" class="overlay">
+        <p id="overlay-text">Boshlash uchun bo'sh joy (Space) tugmasini bosing</p>
+      </div>
+    </div>
+
+    <p class="hint">Yurish: ← ↑ ↓ → yoki W A S D · Pauza: Space</p>
+
+    <div class="pad" aria-label="Sensorli boshqaruv">
+      <button data-dir="up">▲</button>
+      <button data-dir="left">◀</button>
+      <button data-dir="down">▼</button>
+      <button data-dir="right">▶</button>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
