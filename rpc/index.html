@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tosh, qaychi, qog’oz</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/js/all.min.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <h1>Tosh · Qaychi · Qog’oz</h1>
+  <p class="sub">Kompyuterga qarshi o’ynang!</p>
+
+  <div class="score">
+    <div><b id="w">0</b><span>G’alaba</span></div>
+    <div><b id="d">0</b><span>Durang</span></div>
+    <div><b id="l">0</b><span>Mag’lubiyat</span></div>
+  </div>
+
+  <div class="arena">
+    <div class="side"><small>Siz</small><div class="hand" id="pHand"><i class="fa-solid fa-question"></i></div></div>
+    <div class="vs">VS</div>
+    <div class="side"><small>Kompyuter</small><div class="hand comp" id="cHand"><i class="fa-solid fa-question"></i></div></div>
+  </div>
+
+  <div class="result" id="result">Tanlovingizni qiling</div>
+
+  <div class="choices">
+    <button data-c="rock"><i class="fa-solid fa-hand-back-fist"></i><span>Tosh</span></button>
+    <button data-c="scissors"><i class="fa-solid fa-hand-scissors"></i><span>Qaychi</span></button>
+    <button data-c="paper"><i class="fa-solid fa-hand"></i><span>Qog’oz</span></button>
+  </div>
+
+  <div class="history" id="history"></div>
+  <div class="meta">
+    <span>Ketma-ket g’alaba: <b id="streak">0</b> · Eng yaxshi: <b id="best">0</b></span>
+    <button class="reset" id="reset">Qayta boshlash</button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
