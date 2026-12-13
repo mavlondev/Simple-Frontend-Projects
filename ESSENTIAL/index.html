@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>600 ta inglizcha so’z testi</title>
+<meta name="claude:search" content="Interactive English–Uzbek vocabulary quiz covering all 600 target words of 4000 Essential English Words, Book 1. Multiple-choice questions in both directions, unit filter, pause and resume with progress saved in the browser. Looks like a flashcard or Quizlet-style trainer.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f6f5f1;--surface:#fff;--text:#1d1d1b;--muted:#6b6a65;--border:#dcdad2;--accent:#2f5bd8;--accent-text:#fff;--ok:#1e7a46;--okbg:#e3f4EA;--bad:#b3261e;--badbg:#fbe7e5;--track:#e6e4dc;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#16171a;--surface:#202226;--text:#ecebe6;--muted:#9c9a92;--border:#33353a;--accent:#7b9bff;--accent-text:#0f1530;--ok:#6fd49a;--okbg:#17332455;--bad:#ff8f86;--badbg:#3a1c1a88;--track:#2d2f34}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#16171a;--surface:#202226;--text:#ecebe6;--muted:#9c9a92;--border:#33353a;--accent:#7b9bff;--accent-text:#0f1530;--ok:#6fd49a;--okbg:#17332455;--bad:#ff8f86;--badbg:#3a1c1a88;--track:#2d2f34}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh}
+main{max-width:640px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:1.5rem;margin:8px 0 4px}
+.sub{color:var(--muted);margin:0 0 20px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px;margin-bottom:16px}
+.card h2{font-size:1rem;margin:0 0 12px}
+button{font:inherit;color:inherit;cursor:pointer}
+.btn{background:var(--accent);color:var(--accent-text);border:0;border-radius:10px;padding:12px 18px;font-weight:600}
+.btn.sec{background:transparent;color:var(--text);border:1px solid var(--border)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row.sp{justify-content:space-between}
+.seg{display:flex;border:1px solid var(--border);border-radius:10px;overflow:hidden}
+.seg button{flex:1;padding:10px;background:transparent;border:0}
+.seg button.on{background:var(--accent);color:var(--accent-text);font-weight:600}
+.units{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:6px;margin-top:10px}
+.units button{padding:8px 0;border:1px solid var(--border);border-radius:8px;background:transparent;font-size:.9rem}
+.units button.on{background:var(--accent);color:var(--accent-text);border-color:var(--accent)}
+label.chk{display:flex;gap:8px;align-items:center;margin-top:12px}
+.muted{color:var(--muted);font-size:.9rem}
+.bar{height:8px;background:var(--track);border-radius:99px;overflow:hidden;margin:10px 0 6px}
+.bar>i{display:block;height:100%;background:var(--accent);width:0;transition:width .2s}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.stats{display:flex;gap:14px;font-size:.9rem;color:var(--muted);flex-wrap:wrap}
+.q{text-align:center;padding:28px 12px 22px}
+.q .tag{font-size:.8rem;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+.q .word{font-size:2.2rem;font-weight:700;margin-top:6px;word-break:break-word}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:center;text-align:left;width:100%;padding:14px;border:1px solid var(--border);border-radius:12px;background:var(--surface);font-size:1.05rem}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt kbd{min-width:24px;height:24px;border-radius:6px;border:1px solid var(--border);display:grid;place-items:center;font:600 .8rem system-ui;color:var(--muted)}
+.opt.ok{background:var(--okbg);border-color:var(--ok)}
+.opt.bad{background:var(--badbg);border-color:var(--bad)}
+.opt:disabled{cursor:default}
+.next{margin-top:14px;display:flex;justify-content:flex-end}
+.hide{display:none!important}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);display:grid;place-items:center;padding:20px;z-index:20}
+.overlay .card{max-width:380px;width:100%;text-align:center;margin:0}
+.big{font-size:3rem;font-weight:700;margin:4px 0}
+.wrong{max-height:340px;overflow:auto;border:1px solid var(--border);border-radius:10px}
+.wrong div{padding:9px 12px;border-bottom:1px solid var(--border);font-size:.95rem}
+.wrong div:last-child{border:0}
+.wrong b{font-weight:600}
+.wrong span{color:var(--bad)}
+</style>
+</head>
+<body>
+<main>
+<section id="home">
+  <h1>600 ta inglizcha so’z testi</h1>
+  <p class="sub">4000 Essential English Words 1 — 30 ta unit, jami 600 ta so’z.</p>
+
+  <div id="resume" class="card hide">
+    <h2>Saqlangan test bor</h2>
+    <div id="resumeInfo" class="muted"></div>
+    <div class="bar"><i id="resumeBar"></i></div>
+    <div class="row" style="margin-top:12px">
+      <button class="btn" id="btnResume">Davom ettirish</button>
+      <button class="btn sec" id="btnDiscard">Yangidan boshlash</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Test turi</h2>
+    <div class="seg" id="modeSeg">
+      <button data-m="en-uz" class="on">Inglizcha → O’zbekcha</button>
+      <button data-m="uz-en">O’zbekcha → Inglizcha</button>
+    </div>
+    <label class="chk"><input type="checkbox" id="shuffle" checked> So’zlarni aralashtirish</label>
+  </div>
+
+  <div class="card">
+    <div class="row sp"><h2 style="margin:0">Unitlar</h2>
+      <div class="row"><button class="btn sec" id="allU" style="padding:6px 12px">Hammasi</button><button class="btn sec" id="noU" style="padding:6px 12px">Tozalash</button></div>
+    </div>
+    <div class="units" id="units"></div>
+    <p class="muted" id="cnt" style="margin:12px 0 0"></p>
+  </div>
+
+  <button class="btn" id="btnStart" style="width:100%">Testni boshlash</button>
+</section>
+
+<section id="quiz" class="hide">
+  <div class="top">
+    <button class="btn sec" id="btnPause">⏸ Pauza</button>
+    <div class="stats"><span id="stOk"></span><span id="stBad"></span><span id="stTime"></span></div>
+  </div>
+  <div class="bar"><i id="bar"></i></div>
+  <div class="muted" id="prog" style="text-align:right;margin-bottom:12px"></div>
+  <div class="card q"><div class="tag" id="qtag"></div><div class="word" id="qword"></div></div>
+  <div class="opts" id="opts"></div>
+  <div class="next"><button class="btn" id="btnNext" disabled>Keyingisi →</button></div>
+</section>
+
+<section id="result" class="hide">
+  <div class="card" style="text-align:center">
+    <div class="muted">Natija</div>
+    <div class="big" id="rScore"></div>
+    <div id="rInfo" class="muted"></div>
+  </div>
+  <div class="card" id="wrongCard">
+    <h2>Xato qilingan so’zlar</h2>
+    <div class="wrong" id="wrongList"></div>
+  </div>
+  <div class="row">
+    <button class="btn" id="btnRetry">Xatolarni qayta ishlash</button>
+    <button class="btn sec" id="btnHome">Bosh menyu</button>
+  </div>
+</section>
+</main>
+
+<div id="pause" class="overlay hide">
+  <div class="card">
+    <div style="font-size:2rem">⏸</div>
+    <h2 style="font-size:1.2rem;margin:6px 0">Test to’xtatildi</h2>
+    <p class="muted" id="pauseInfo"></p>
+    <p class="muted">Joyingiz brauzerda saqlandi. Sahifani yopib, keyin davom ettirishingiz mumkin.</p>
+    <div class="row" style="justify-content:center;margin-top:14px">
+      <button class="btn" id="btnCont">Davom etish</button>
+      <button class="btn sec" id="btnMenu">Bosh menyu</button>
+    </div>
+  </div>
+</div>
+
+<script>
+var DATA = [[1, "afraid", "qo’rqqan"], [1, "agree", "rozi bo’lmoq"], [1, "angry", "jahli chiqqan"], [1, "arrive", "yetib kelmoq"], [1, "attack", "hujum qilmoq"], [1, "bottom", "tub, pastki qism"], [1, "clever", "aqlli, zehnli"], [1, "cruel", "shafqatsiz"], [1, "finally", "nihoyat"], [1, "hide", "yashirmoq"], [1, "hunt", "ov qilmoq"], [1, "lot", "ko’p miqdor"], [1, "middle", "o’rta"], [1, "moment", "lahza"], [1, "pleased", "mamnun"], [1, "promise", "va’da bermoq"], [1, "reply", "javob bermoq"], [1, "safe", "xavfsiz"], [1, "trick", "hiyla"], [1, "well", "yaxshi"], [2, "adventure", "sarguzasht"], [2, "approach", "yaqinlashmoq"], [2, "carefully", "ehtiyotkorlik bilan"], [2, "chemical", "kimyoviy modda"], [2, "create", "yaratmoq"], [2, "evil", "yovuz"], [2, "experiment", "tajriba"], [2, "kill", "o’ldirmoq"], [2, "laboratory", "laboratoriya"], [2, "laugh", "kulmoq"], [2, "loud", "baland ovozli"], [2, "nervous", "asabiy"], [2, "noise", "shovqin"], [2, "project", "loyiha"], [2, "scare", "qo’rqitmoq"], [2, "secret", "sir"], [2, "shout", "baqirmoq"], [2, "smell", "hidlamoq"], [2, "terrible", "dahshatli"], [2, "worse", "battarroq"], [3, "alien", "o’zga sayyoralik"], [3, "among", "orasida"], [3, "chart", "diagramma"], [3, "cloud", "bulut"], [3, "comprehend", "tushunib yetmoq"], [3, "describe", "ta’riflamoq"], [3, "ever", "qachondir"], [3, "fail", "muvaffaqiyatsizlikka uchramoq"], [3, "friendly", "do’stona"], [3, "grade", "baho"], [3, "instead", "o’rniga"], [3, "library", "kutubxona"], [3, "planet", "sayyora"], [3, "report", "hisobot"], [3, "several", "bir nechta"], [3, "solve", "yechmoq"], [3, "suddenly", "birdan"], [3, "suppose", "taxmin qilmoq"], [3, "universe", "olam"], [3, "view", "manzara"], [4, "appropriate", "munosib"], [4, "avoid", "chetlab o’tmoq"], [4, "behave", "o’zini tutmoq"], [4, "calm", "xotirjam"], [4, "concern", "tashvish"], [4, "content", "qanoatlangan"], [4, "expect", "kutmoq"], [4, "frequently", "tez-tez"], [4, "habit", "odat"], [4, "instruct", "o’rgatmoq"], [4, "issue", "masala"], [4, "none", "hech biri"], [4, "patient", "sabrli"], [4, "positive", "ijobiy"], [4, "punish", "jazolamoq"], [4, "represent", "vakillik qilmoq"], [4, "shake", "silkitmoq"], [4, "spread", "tarqatmoq"], [4, "stroll", "sayr qilmoq"], [4, "village", "qishloq"], [5, "aware", "xabardor"], [5, "badly", "yomon tarzda"], [5, "belong", "tegishli bo’lmoq"], [5, "continue", "davom etmoq"], [5, "error", "xatolik"], [5, "experience", "tajriba ko’rmoq"], [5, "field", "dala"], [5, "hurt", "og’ritmoq"], [5, "judgment", "hukm"], [5, "likely", "ehtimoli yuqori"], [5, "normal", "oddiy"], [5, "rare", "kamyob"], [5, "relax", "dam olmoq"], [5, "request", "iltimos qilmoq"], [5, "reside", "istiqomat qilmoq"], [5, "result", "natija"], [5, "roll", "dumalamoq"], [5, "since", "-dan beri"], [5, "visible", "ko’zga ko’rinadigan"], [5, "wild", "yovvoyi"], [6, "advantage", "afzallik"], [6, "cause", "sabab bo’lmoq"], [6, "choice", "tanlov"], [6, "community", "jamoa"], [6, "dead", "o’lik"], [6, "distance", "masofa"], [6, "escape", "qochib qutulmoq"], [6, "face", "yuz"], [6, "follow", "ergashmoq"], [6, "fright", "vahima"], [6, "ghost", "arvoh"], [6, "individual", "alohida shaxs"], [6, "pet", "uy hayvoni"], [6, "reach", "yetib bormoq"], [6, "return", "qaytmoq"], [6, "survive", "omon qolmoq"], [6, "upset", "xafa"], [6, "voice", "ovoz"], [6, "weather", "ob-havo"], [6, "wise", "dono"], [7, "allow", "ruxsat bermoq"], [7, "announce", "e’lon qilmoq"], [7, "beside", "yonida"], [7, "challenge", "qiyin sinov"], [7, "claim", "da’vo qilmoq"], [7, "condition", "shart-sharoit"], [7, "contribute", "hissa qo’shmoq"], [7, "difference", "farq"], [7, "divide", "bo’lmoq"], [7, "expert", "mutaxassis"], [7, "famous", "mashhur"], [7, "force", "kuch"], [7, "harm", "zarar"], [7, "lay", "yotqizmoq"], [7, "peace", "tinchlik"], [7, "prince", "shahzoda"], [7, "protect", "himoya qilmoq"], [7, "sense", "sezgi"], [7, "sudden", "kutilmagan"], [7, "therefore", "shuning uchun"], [8, "accept", "qabul qilmoq"], [8, "arrange", "tartibga solmoq"], [8, "attend", "qatnashmoq"], [8, "balance", "muvozanat saqlamoq"], [8, "contrast", "qarama-qarshilik"], [8, "encourage", "rag’batlantirmoq"], [8, "familiar", "tanish"], [8, "grab", "ushlab olmoq"], [8, "hang", "osmoq"], [8, "huge", "ulkan"], [8, "necessary", "zarur"], [8, "pattern", "naqsh"], [8, "propose", "taklif qilib unashtirmoq"], [8, "purpose", "niyat"], [8, "release", "ozod qilmoq"], [8, "require", "talab etmoq"], [8, "single", "yagona"], [8, "success", "muvaffaqiyat"], [8, "tear", "yirtmoq"], [8, "theory", "nazariya"], [9, "against", "qarshi"], [9, "beach", "plyaj"], [9, "damage", "shikast yetkazmoq"], [9, "discover", "kashf etmoq"], [9, "emotion", "hissiyot"], [9, "fix", "tuzatmoq"], [9, "frank", "ochiq so’zli"], [9, "identify", "aniqlamoq"], [9, "island", "orol"], [9, "ocean", "okean"], [9, "perhaps", "balki"], [9, "pleasant", "yoqimli"], [9, "prevent", "oldini olmoq"], [9, "rock", "qoya"], [9, "save", "qutqarmoq"], [9, "step", "qadam"], [9, "still", "hali ham"], [9, "taste", "ta’m"], [9, "throw", "uloqtirmoq"], [9, "wave", "to’lqin"], [10, "benefit", "naf"], [10, "certain", "aniq ishonchli"], [10, "chance", "tasodif"], [10, "effect", "ta’sir"], [10, "essential", "o’ta muhim"], [10, "far", "uzoq"], [10, "focus", "e’tibor qaratmoq"], [10, "function", "funksiya"], [10, "grass", "o’t"], [10, "guard", "qo’riqlamoq"], [10, "image", "tasvir"], [10, "immediate", "zudlik bilan bo’ladigan"], [10, "primary", "birlamchi"], [10, "proud", "mag’rur"], [10, "remain", "qolmoq"], [10, "rest", "dam"], [10, "separate", "alohida"], [10, "site", "joy"], [10, "tail", "dum"], [10, "trouble", "muammo"], [11, "anymore", "endi (boshqa)"], [11, "asleep", "uxlab yotgan"], [11, "berry", "rezavor meva"], [11, "collect", "to’plamoq"], [11, "compete", "raqobatlashmoq"], [11, "conversation", "suhbat"], [11, "creature", "maxluq"], [11, "decision", "qaror"], [11, "either", "ikkalasidan biri"], [11, "forest", "o’rmon"], [11, "ground", "yer"], [11, "introduce", "tanishtirmoq"], [11, "marry", "turmushga chiqmoq"], [11, "prepare", "tayyorlamoq"], [11, "sail", "yelkanli kemada suzmoq"], [11, "serious", "jiddiy"], [11, "spend", "sarflamoq"], [11, "strange", "g’alati"], [11, "truth", "haqiqat"], [11, "wake", "uyg’onmoq"], [12, "alone", "yolg’iz"], [12, "apartment", "kvartira"], [12, "article", "maqola"], [12, "artist", "rassom"], [12, "attitude", "munosabat"], [12, "compare", "solishtirmoq"], [12, "judge", "hakam"], [12, "magazine", "jurnal"], [12, "material", "material"], [12, "meal", "ovqat"], [12, "method", "usul"], [12, "neighbor", "qo’shni"], [12, "professional", "kasbiy"], [12, "profit", "daromad"], [12, "quality", "sifat"], [12, "shape", "shakl"], [12, "space", "kosmos"], [12, "stair", "zina"], [12, "symbol", "ramz"], [12, "thin", "ingichka"], [13, "blood", "qon"], [13, "burn", "yonmoq"], [13, "cell", "hujayra"], [13, "contain", "o’z ichiga olmoq"], [13, "correct", "to’g’ri"], [13, "crop", "ekin hosili"], [13, "demand", "qat’iy talab qilmoq"], [13, "equal", "teng"], [13, "feed", "boqmoq"], [13, "hole", "teshik"], [13, "increase", "oshirmoq"], [13, "lord", "lord"], [13, "owe", "qarzdor bo’lmoq"], [13, "position", "lavozim"], [13, "raise", "ko’tarmoq"], [13, "responsible", "mas’ul"], [13, "sight", "ko’rish qobiliyati"], [13, "spot", "dog’"], [13, "structure", "tuzilma"], [13, "whole", "butun"], [14, "coach", "murabbiy"], [14, "control", "nazorat qilmoq"], [14, "description", "tavsif"], [14, "direct", "to’g’ridan-to’g’ri"], [14, "exam", "imtihon"], [14, "example", "misol"], [14, "limit", "chegara"], [14, "local", "mahalliy"], [14, "magical", "sehrli"], [14, "mail", "pochta"], [14, "novel", "roman"], [14, "outline", "reja"], [14, "poet", "shoir"], [14, "print", "bosmoq"], [14, "scene", "voqea joyi"], [14, "sheet", "varaq"], [14, "silly", "ahmoqona"], [14, "store", "do’kon"], [14, "suffer", "azob chekmoq"], [14, "technology", "texnologiya"], [15, "across", "narigi tomonga"], [15, "breathe", "nafas olmoq"], [15, "characteristic", "xos belgi"], [15, "consume", "iste’mol qilmoq"], [15, "excite", "hayajonlantirmoq"], [15, "extreme", "o’ta"], [15, "fear", "qo’rquv"], [15, "fortunate", "omadli"], [15, "happen", "yuz bermoq"], [15, "length", "uzunlik"], [15, "mistake", "adashish"], [15, "observe", "kuzatmoq"], [15, "opportunity", "qulay fursat"], [15, "prize", "sovrin"], [15, "race", "poyga"], [15, "realize", "anglab yetmoq"], [15, "respond", "javob qaytarmoq"], [15, "risk", "xavf"], [15, "wonder", "hayron bo’lib o’ylamoq"], [15, "yet", "hali"], [16, "academy", "akademiya"], [16, "ancient", "qadimiy"], [16, "board", "taxta"], [16, "century", "asr"], [16, "clue", "ishora"], [16, "concert", "konsert"], [16, "county", "okrug"], [16, "dictionary", "lug’at"], [16, "exist", "mavjud bo’lmoq"], [16, "flat", "tekis"], [16, "gentleman", "olijanob erkak"], [16, "hidden", "yashirin"], [16, "maybe", "ehtimol"], [16, "officer", "zobit"], [16, "original", "asl"], [16, "pound", "ursa bermoq"], [16, "process", "jarayon"], [16, "publish", "nashr qilmoq"], [16, "theater", "teatr"], [16, "wealth", "boylik"], [17, "appreciate", "qadrlamoq"], [17, "available", "foydalanishga tayyor"], [17, "beat", "mag’lub etmoq"], [17, "bright", "yorqin"], [17, "celebrate", "nishonlamoq"], [17, "determine", "aniqlab olmoq"], [17, "disappear", "yo’qolmoq"], [17, "else", "boshqa"], [17, "fair", "adolatli"], [17, "flow", "oqmoq"], [17, "forward", "oldinga"], [17, "hill", "tepalik"], [17, "level", "daraja"], [17, "lone", "yakka"], [17, "puddle", "ko’lmak"], [17, "response", "javob"], [17, "season", "fasl"], [17, "solution", "yechim"], [17, "waste", "isrof qilmoq"], [17, "whether", "yo’qmi"], [18, "argue", "bahslashmoq"], [18, "communicate", "muloqot qilmoq"], [18, "crowd", "olomon"], [18, "depend", "bog’liq bo’lmoq"], [18, "dish", "taom"], [18, "empty", "bo’sh"], [18, "exact", "aniq"], [18, "fresh", "yangi, toza"], [18, "gather", "yig’ilmoq"], [18, "indicate", "ko’rsatmoq"], [18, "item", "buyum"], [18, "offer", "taklif etmoq"], [18, "price", "narx"], [18, "product", "mahsulot"], [18, "property", "mulk"], [18, "purchase", "sotib olmoq"], [18, "recommend", "tavsiya qilmoq"], [18, "select", "tanlab olmoq"], [18, "tool", "asbob"], [18, "treat", "muomala qilmoq"], [19, "alive", "tirik"], [19, "bone", "suyak"], [19, "bother", "bezovta qilmoq"], [19, "captain", "kapitan"], [19, "conclusion", "xulosa"], [19, "doubt", "shubha"], [19, "explore", "tadqiq qilmoq"], [19, "foreign", "xorijiy"], [19, "glad", "xursand"], [19, "however", "biroq"], [19, "injustice", "adolatsizlik"], [19, "international", "xalqaro"], [19, "lawyer", "advokat"], [19, "mention", "eslatib o’tmoq"], [19, "policy", "siyosat"], [19, "social", "ijtimoiy"], [19, "speech", "nutq"], [19, "staff", "xodimlar"], [19, "toward", "tomon"], [19, "wood", "yog’och"], [20, "achieve", "erishmoq"], [20, "advise", "maslahat bermoq"], [20, "already", "allaqachon"], [20, "basic", "boshlang’ich"], [20, "bit", "ozgina"], [20, "consider", "o’ylab ko’rmoq"], [20, "destroy", "vayron qilmoq"], [20, "entertain", "ko’ngil ochmoq"], [20, "extra", "qo’shimcha"], [20, "goal", "maqsad"], [20, "lie", "yolg’on gapirmoq"], [20, "meat", "go’sht"], [20, "opinion", "fikr"], [20, "real", "haqiqiy"], [20, "reflect", "aks ettirmoq"], [20, "regard", "hisoblamoq"], [20, "serve", "xizmat qilmoq"], [20, "vegetable", "sabzavot"], [20, "war", "urush"], [20, "worth", "arzimoq"], [21, "appear", "paydo bo’lmoq"], [21, "base", "asos"], [21, "brain", "miya"], [21, "career", "kasb yo’li"], [21, "clerk", "kotib"], [21, "effort", "sa’y-harakat"], [21, "enter", "kirmoq"], [21, "excellent", "a’lo"], [21, "hero", "qahramon"], [21, "hurry", "shoshmoq"], [21, "inform", "xabardor qilmoq"], [21, "later", "keyinroq"], [21, "leave", "tark etmoq"], [21, "locate", "joylashgan joyini topmoq"], [21, "nurse", "hamshira"], [21, "operation", "operatsiya"], [21, "pain", "og’riq"], [21, "refuse", "rad etmoq"], [21, "though", "garchi"], [21, "various", "turli"], [22, "actual", "amaldagi"], [22, "amaze", "hayratga solmoq"], [22, "charge", "to’lov"], [22, "comfort", "tasalli bermoq"], [22, "contact", "bog’lanmoq"], [22, "customer", "mijoz"], [22, "deliver", "yetkazib bermoq"], [22, "earn", "ishlab topmoq"], [22, "gate", "darvoza"], [22, "include", "o’z ichiga kiritmoq"], [22, "manage", "uddalamoq"], [22, "mystery", "jumboq"], [22, "occur", "ro’y bermoq"], [22, "opposite", "qarama-qarshi tomon"], [22, "plate", "likopcha"], [22, "receive", "olmoq"], [22, "reward", "mukofot"], [22, "set", "o’rnatmoq"], [22, "steal", "o’g’irlamoq"], [22, "thief", "o’g’ri"], [23, "advance", "oldinga siljimoq"], [23, "athlete", "sportchi"], [23, "average", "o’rtacha"], [23, "behavior", "xulq"], [23, "behind", "orqasida"], [23, "course", "kurs"], [23, "lower", "pasaytirmoq"], [23, "match", "musobaqa o’yini"], [23, "member", "a’zo"], [23, "mental", "aqliy"], [23, "passenger", "yo’lovchi"], [23, "personality", "shaxsiyat"], [23, "poem", "she’r"], [23, "pole", "ustun"], [23, "remove", "olib tashlamoq"], [23, "safety", "xavfsizlik"], [23, "shoot", "o’q uzmoq"], [23, "sound", "tovush"], [23, "swim", "suzmoq"], [23, "web", "to’r"], [24, "block", "to’smoq"], [24, "cheer", "olqishlamoq"], [24, "complex", "murakkab"], [24, "critic", "tanqidchi"], [24, "event", "voqea"], [24, "exercise", "mashq"], [24, "fit", "mos kelmoq"], [24, "friendship", "do’stlik"], [24, "guide", "yo’lboshchi"], [24, "lack", "yetishmovchilik"], [24, "passage", "o’tish joyi"], [24, "perform", "ijro etmoq"], [24, "pressure", "bosim"], [24, "probable", "ehtimoliy"], [24, "public", "ommaviy"], [24, "strike", "ish tashlamoq"], [24, "support", "qo’llab-quvvatlamoq"], [24, "task", "topshiriq"], [24, "term", "atama"], [24, "unite", "birlashtirmoq"], [25, "associate", "bog’lamoq"], [25, "environment", "atrof-muhit"], [25, "factory", "fabrika"], [25, "feature", "jihat"], [25, "instance", "holat"], [25, "involve", "jalb qilmoq"], [25, "medicine", "dori"], [25, "mix", "aralashtirmoq"], [25, "organize", "tashkil qilmoq"], [25, "period", "davr"], [25, "populate", "aholi bilan to’ldirmoq"], [25, "produce", "ishlab chiqarmoq"], [25, "range", "oraliq"], [25, "recognize", "tanimoq"], [25, "regular", "muntazam"], [25, "sign", "belgi"], [25, "tip", "foydali maslahat"], [25, "tradition", "an’ana"], [25, "trash", "axlat"], [25, "wide", "keng"], [26, "advice", "maslahat"], [26, "along", "bo’ylab"], [26, "attention", "e’tibor"], [26, "attract", "jalb etmoq"], [26, "climb", "ko’tarilmoq"], [26, "drop", "tushirib yubormoq"], [26, "final", "oxirgi"], [26, "further", "yanada uzoq"], [26, "imply", "ishora qilmoq"], [26, "maintain", "saqlab turmoq"], [26, "neither", "hech qaysi"], [26, "otherwise", "aks holda"], [26, "physical", "jismoniy"], [26, "prove", "isbotlamoq"], [26, "react", "munosabat bildirmoq"], [26, "ride", "minmoq"], [26, "situated", "joylashgan"], [26, "society", "jamiyat"], [26, "standard", "me’yor"], [26, "suggest", "fikr bildirib taklif qilmoq"], [27, "actually", "aslida"], [27, "bite", "tishlamoq"], [27, "coast", "dengiz qirg’og’i"], [27, "deal", "kelishuv"], [27, "desert", "cho’l"], [27, "earthquake", "zilzila"], [27, "effective", "samarali"], [27, "examine", "tekshirmoq"], [27, "false", "noto’g’ri"], [27, "gift", "sovg’a"], [27, "hunger", "ochlik"], [27, "imagine", "tasavvur qilmoq"], [27, "journey", "sayohat"], [27, "puzzle", "topishmoq"], [27, "quite", "ancha"], [27, "rather", "birmuncha"], [27, "specific", "muayyan"], [27, "tour", "ekskursiya"], [27, "trip", "safar"], [27, "value", "qiymat"], [28, "band", "guruh"], [28, "barely", "zo’rg’a"], [28, "boring", "zerikarli"], [28, "cancel", "bekor qilmoq"], [28, "driveway", "uy oldidagi yo’l"], [28, "garbage", "chiqindi"], [28, "instrument", "cholg’u asbobi"], [28, "list", "ro’yxat"], [28, "magic", "sehr"], [28, "message", "xabar"], [28, "notice", "payqamoq"], [28, "own", "egalik qilmoq"], [28, "predict", "bashorat qilmoq"], [28, "professor", "professor"], [28, "rush", "shoshilmoq"], [28, "schedule", "jadval"], [28, "share", "bo’lishmoq"], [28, "stage", "sahna"], [28, "storm", "bo’ron"], [28, "within", "ichida"], [29, "advertise", "reklama qilmoq"], [29, "assign", "tayinlamoq"], [29, "audience", "tomoshabinlar"], [29, "breakfast", "nonushta"], [29, "competition", "musobaqa"], [29, "cool", "salqin"], [29, "gain", "qo’lga kiritmoq"], [29, "importance", "ahamiyat"], [29, "knowledge", "bilim"], [29, "major", "katta, asosiy"], [29, "mean", "anglatmoq"], [29, "prefer", "afzal ko’rmoq"], [29, "president", "prezident"], [29, "progress", "taraqqiyot"], [29, "respect", "hurmat qilmoq"], [29, "rich", "boy"], [29, "skill", "mahorat"], [29, "somehow", "qandaydir tarzda"], [29, "strength", "qudrat"], [29, "vote", "ovoz bermoq"], [30, "above", "yuqorisida"], [30, "ahead", "oldinda"], [30, "amount", "miqdor"], [30, "belief", "e’tiqod"], [30, "center", "markaz"], [30, "common", "umumiy"], [30, "cost", "narxi bo’lmoq"], [30, "demonstrate", "namoyish qilmoq"], [30, "different", "boshqacha"], [30, "evidence", "isbot"], [30, "honesty", "halollik"], [30, "idiom", "ibora"], [30, "independent", "mustaqil"], [30, "inside", "ichida (ichki qism)"], [30, "master", "usta"], [30, "memory", "xotira"], [30, "proper", "lozim"], [30, "scan", "ko’zdan kechirmoq"], [30, "section", "bo’lim"], [30, "surface", "sirt"]];
+var KEY = "en600-quiz-v1";
+var S = null, tickAt = 0, timer = null, mode = "en-uz", selUnits = {};
+
+function $(id){return document.getElementById(id)}
+function load(){try{var r=localStorage.getItem(KEY);return r?JSON.parse(r):null}catch(e){return null}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function wipe(){try{localStorage.removeItem(KEY)}catch(e){}}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function fmt(ms){var s=Math.floor(ms/1000),m=Math.floor(s/60);s=s%60;return m+":"+(s<10?"0":"")+s}
+function show(id){["home","quiz","result"].forEach(function(x){$(x).classList.toggle("hide",x!==id)});window.scrollTo(0,0)}
+function grp(uz){return /(moq|mak)$/.test(uz.replace(/\s*\(.*\)$/,""))?"v":"o"}
+function correctOf(idx){return S.mode==="en-uz"?DATA[idx][2]:DATA[idx][1]}
+function promptOf(idx){return S.mode==="en-uz"?DATA[idx][1]:DATA[idx][2]}
+
+/* ---------- home ---------- */
+function buildUnits(){
+  var box=$("units");box.innerHTML="";
+  for(var u=1;u<=30;u++){(function(u){
+    var b=document.createElement("button");b.textContent=u;
+    if(selUnits[u])b.className="on";
+    b.onclick=function(){selUnits[u]=!selUnits[u];b.classList.toggle("on");updCnt()};
+    box.appendChild(b)})(u)}
+  updCnt();
+}
+function pickedIdx(){var r=[];DATA.forEach(function(d,i){if(selUnits[d[0]])r.push(i)});return r}
+function updCnt(){var n=pickedIdx().length;$("cnt").textContent="Tanlangan: "+n+" ta so’z";$("btnStart").disabled=n===0}
+function renderHome(){
+  stopTimer();
+  var s=load();
+  var card=$("resume");
+  if(s&&s.order&&s.order.length){
+    S=s;var done=Object.keys(S.ans).length;
+    var okc=countOk();
+    card.classList.remove("hide");
+    $("resumeInfo").textContent=(S.done?"Test tugagan. ":"")+done+" / "+S.order.length+" savolga javob berilgan · to’g’ri: "+okc+" · vaqt: "+fmt(S.elapsed)+(S.paused&&!S.done?" · pauzada":"");
+    $("resumeBar").style.width=(done/S.order.length*100)+"%";
+    $("btnResume").textContent=S.done?"Natijani ko’rish":"Davom ettirish";
+  }else{card.classList.add("hide");S=null}
+  show("home");
+}
+$("modeSeg").onclick=function(e){var b=e.target.closest("button");if(!b)return;mode=b.dataset.m;
+  [].forEach.call($("modeSeg").children,function(x){x.classList.toggle("on",x===b)})};
+$("allU").onclick=function(){for(var u=1;u<=30;u++)selUnits[u]=true;buildUnits()};
+$("noU").onclick=function(){selUnits={};buildUnits()};
+$("btnStart").onclick=function(){
+  var idx=pickedIdx();if(!idx.length)return;
+  if($("shuffle").checked)shuffle(idx);
+  startNew(idx,mode);
+};
+function startNew(idx,m){
+  S={v:1,mode:m,order:idx,i:0,ans:{},opts:{},elapsed:0,paused:false,done:false};
+  save();openQuiz();
+}
+$("btnResume").onclick=function(){if(S.done){showResult()}else{openQuiz()}};
+$("btnDiscard").onclick=function(){wipe();S=null;renderHome()};
+
+/* ---------- quiz ---------- */
+function makeOpts(idx){
+  if(S.opts[idx])return S.opts[idx];
+  var cor=correctOf(idx), g=grp(DATA[idx][2]);
+  var pool=[];
+  DATA.forEach(function(d,i){if(i!==idx&&d[2]!==DATA[idx][2]&&grp(d[2])===g)pool.push(i)});
+  if(pool.length<3)DATA.forEach(function(d,i){if(i!==idx&&d[2]!==DATA[idx][2])pool.push(i)});
+  shuffle(pool);
+  var o=[cor];
+  for(var k=0;k<pool.length&&o.length<4;k++){var t=S.mode==="en-uz"?DATA[pool[k]][2]:DATA[pool[k]][1];if(o.indexOf(t)<0)o.push(t)}
+  shuffle(o);S.opts[idx]=o;return o;
+}
+function openQuiz(){
+  S.paused=false;$("pause").classList.add("hide");
+  show("quiz");renderQ();startTimer();
+}
+function countOk(){var n=0;for(var k in S.ans){if(S.ans[k]===correctOf(+k))n++}return n}
+function renderQ(){
+  if(S.i>=S.order.length){finish();return}
+  var idx=S.order[S.i],o=makeOpts(idx),a=S.ans[idx],cor=correctOf(idx);
+  $("qtag").textContent=(S.mode==="en-uz"?"Inglizcha so’z":"O’zbekcha so’z")+" · Unit "+DATA[idx][0];
+  $("qword").textContent=promptOf(idx);
+  var box=$("opts");box.innerHTML="";
+  o.forEach(function(t,n){
+    var b=document.createElement("button");b.className="opt";
+    var k=document.createElement("kbd");k.textContent=n+1;
+    var s=document.createElement("span");s.textContent=t;
+    b.appendChild(k);b.appendChild(s);
+    if(a!==undefined){b.disabled=true;if(t===cor)b.classList.add("ok");else if(t===a)b.classList.add("bad")}
+    else b.onclick=function(){answer(t)};
+    box.appendChild(b);
+  });
+  $("btnNext").disabled=a===undefined;
+  $("btnNext").textContent=S.i===S.order.length-1?"Yakunlash":"Keyingisi →";
+  updStats();
+}
+function updStats(){
+  var done=Object.keys(S.ans).length,ok=countOk();
+  $("stOk").textContent="✓ "+ok;$("stBad").textContent="✗ "+(done-ok);
+  $("prog").textContent=(S.i+1>S.order.length?S.order.length:S.i+1)+" / "+S.order.length;
+  $("bar").style.width=(done/S.order.length*100)+"%";
+  $("stTime").textContent=fmt(S.elapsed);
+}
+function answer(t){
+  var idx=S.order[S.i];if(S.ans[idx]!==undefined)return;
+  S.ans[idx]=t;save();renderQ();
+}
+function next(){
+  if(S.ans[S.order[S.i]]===undefined)return;
+  S.i++;save();renderQ();
+}
+$("btnNext").onclick=next;
+
+/* ---------- timer / pause ---------- */
+function startTimer(){stopTimer();tickAt=Date.now();timer=setInterval(function(){
+  var n=Date.now();S.elapsed+=n-tickAt;tickAt=n;$("stTime").textContent=fmt(S.elapsed);
+  if(Math.floor(S.elapsed/1000)%5===0)save()},1000)}
+function stopTimer(){if(timer){clearInterval(timer);timer=null;if(S){S.elapsed+=Date.now()-tickAt}}}
+function pause(){
+  if(!S||S.done||$("quiz").classList.contains("hide"))return;
+  stopTimer();S.paused=true;save();
+  $("pauseInfo").textContent=Object.keys(S.ans).length+" / "+S.order.length+" · to’g’ri: "+countOk()+" · vaqt: "+fmt(S.elapsed);
+  $("pause").classList.remove("hide");
+}
+$("btnPause").onclick=pause;
+$("btnCont").onclick=function(){openQuiz()};
+$("btnMenu").onclick=function(){$("pause").classList.add("hide");renderHome()};
+
+/* ---------- result ---------- */
+function finish(){stopTimer();S.done=true;S.paused=false;save();showResult()}
+function showResult(){
+  var tot=S.order.length,ok=countOk(),pct=Math.round(ok/tot*100);
+  $("rScore").textContent=ok+" / "+tot;
+  $("rInfo").textContent=pct+"% to’g’ri · vaqt: "+fmt(S.elapsed);
+  var list=$("wrongList");list.innerHTML="";var wrong=[];
+  S.order.forEach(function(idx){var a=S.ans[idx];if(a!==undefined&&a!==correctOf(idx))wrong.push(idx)});
+  wrong.forEach(function(idx){
+    var d=document.createElement("div");
+    var b=document.createElement("b");b.textContent=DATA[idx][1]+" — "+DATA[idx][2];
+    var s=document.createElement("span");s.textContent="  (sizning javobingiz: "+S.ans[idx]+")";
+    d.appendChild(b);d.appendChild(s);list.appendChild(d)});
+  $("wrongCard").classList.toggle("hide",!wrong.length);
+  $("btnRetry").classList.toggle("hide",!wrong.length);
+  $("btnRetry").onclick=function(){startNew(shuffle(wrong.slice()),S.mode)};
+  show("result");
+}
+$("btnHome").onclick=renderHome;
+
+/* ---------- keyboard / lifecycle ---------- */
+document.addEventListener("keydown",function(e){
+  if($("quiz").classList.contains("hide")||!$("pause").classList.contains("hide"))return;
+  if(e.key>="1"&&e.key<="4"){var b=$("opts").children[+e.key-1];if(b&&!b.disabled)b.click()}
+  else if(e.key==="Enter"||e.key==="ArrowRight"){next()}
+  else if(e.key==="p"||e.key==="P"){pause()}
+});
+document.addEventListener("visibilitychange",function(){if(document.hidden&&S&&!S.done&&!$("quiz").classList.contains("hide")&&$("pause").classList.contains("hide"))pause()});
+window.addEventListener("pagehide",function(){if(S&&!$("quiz").classList.contains("hide")){stopTimer();save()}});
+
+for(var u=1;u<=30;u++)selUnits[u]=true;
+buildUnits();renderHome();
+</script>
+</body>
+</html>
